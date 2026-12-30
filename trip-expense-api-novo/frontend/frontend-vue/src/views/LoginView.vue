@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { API_BASE_URL, errorMessage } from '../api'
-import { saveToken } from '../auth'
+import { setSession } from '../auth'
 
 const router = useRouter()
 
@@ -26,6 +26,7 @@ async function submitLogin() {
     const response = await fetch(`${API_BASE_URL}/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
       body: JSON.stringify(loginForm.value)
     })
     const data = await response.json()
@@ -33,7 +34,7 @@ async function submitLogin() {
       error.value = errorMessage(data, 'Não foi possível entrar. Confira seu email e senha.')
       return
     }
-    saveToken(data.access_token)
+    setSession(data.user, data.csrfToken)
     router.push('/')
   } catch {
     error.value = 'Não foi possível conectar à API. Verifique se o servidor está rodando.'

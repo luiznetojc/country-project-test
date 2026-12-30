@@ -1,29 +1,19 @@
 import { ref, computed } from 'vue'
 
-const token = ref(localStorage.getItem('token'))
 
-export const isLoggedIn = computed(() => !!token.value)
+export const user = ref(null)
+export const csrfToken = ref(null)
 
-export function getToken() {
-  return token.value
+export const isLoggedIn = computed(() => !!user.value)
+
+export function setSession(newUser, newCsrfToken) {
+  user.value = newUser
+  csrfToken.value = newCsrfToken
 }
 
-export function saveToken(newToken) {
-  token.value = newToken
-  localStorage.setItem('token', newToken)
+export function clearSession() {
+  user.value = null
+  csrfToken.value = null
 }
 
-export function clearToken() {
-  token.value = null
-  localStorage.removeItem('token')
-}
-
-export function parseJwt(jwt) {
-  try {
-    const payloadBase64 = jwt.split('.')[1]
-    const decoded = atob(payloadBase64.replace(/-/g, '+').replace(/_/g, '/'))
-    return JSON.parse(decoded)
-  } catch {
-    return null
-  }
-}
+localStorage.removeItem('token')

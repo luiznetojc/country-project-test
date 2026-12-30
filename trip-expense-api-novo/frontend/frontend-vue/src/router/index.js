@@ -4,6 +4,8 @@ import LoginView from '../views/LoginView.vue'
 import DashboardView from '../views/DashboardView.vue'
 import NewTripView from '../views/NewTripView.vue'
 import TripView from '../views/TripView.vue'
+import { ensureSession } from '../api.js'
+
 const routes = [
   { path: '/viagem/:id', component: TripView, meta: { requiresAuth: true } },
   { path: '/nova-viagem', component: NewTripView, meta: { requiresAuth: true } },
@@ -17,10 +19,10 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
+  await ensureSession()
   if (to.meta.requiresAuth && !isLoggedIn.value) return '/login'
   if (to.meta.guestOnly && isLoggedIn.value) return '/'
 })
-
 
 export default router

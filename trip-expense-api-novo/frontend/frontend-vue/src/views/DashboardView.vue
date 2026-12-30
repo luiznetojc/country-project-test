@@ -3,23 +3,13 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AppHeader from '../components/AppHeader.vue'
 import { apiFetch, formatDate } from '../api'
-import { getToken, parseJwt } from '../auth'
+import { user } from '../auth'
 import { trips, tripsLoaded } from '../stores/trips'
 
 const router = useRouter()
-const userName = ref('')
 const loadError = ref(false)
 
-const greeting = computed(() => (userName.value ? `Olá, ${userName.value}` : 'Olá!'))
-
-async function loadUserName() {
-  const payload = parseJwt(getToken())
-  if (!payload) return
-  const response = await apiFetch(`/users/${payload.sub}`)
-  if (!response || !response.ok) return
-  const user = await response.json()
-  userName.value = user.name
-}
+const greeting = computed(() => (user.value ? `Olá, ${user.value.name}` : 'Olá!'))
 
 async function loadTrips() {
   const response = await apiFetch('/trips')
@@ -33,7 +23,6 @@ async function loadTrips() {
 }
 
 onMounted(() => {
-  loadUserName()
   loadTrips()
 })
 </script>

@@ -1,13 +1,13 @@
 <script setup>
 import { useRouter } from 'vue-router'
-import { clearToken } from '../auth'
+import { logoutRequest } from '../api'
 import { resetTrips } from '../stores/trips'
 
 defineProps({ title: { type: String, default: 'Trip Expense' } })
 const router = useRouter()
 
-function logout() {
-  clearToken()
+async function logout() {
+  await logoutRequest()
   resetTrips()
   router.push('/login')
 }
