@@ -4,9 +4,10 @@ import { CreateTripDto } from './dto/create-trip.dto.js'
 import { UpdateTripDto } from './dto/update-trip.dto.js'
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js'
 import { GetUser } from '../auth/decorators/get-user.decorator.js'
+import { CsrfGuard } from '../auth/guards/csrf.guard.js'
 
 @Controller('trips')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, CsrfGuard)
 export class TripsController {
     constructor(private readonly tripsService: TripsService) {}
 

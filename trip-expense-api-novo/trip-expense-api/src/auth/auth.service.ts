@@ -1,5 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt'
+import { randomBytes } from 'crypto'                       
 import * as bcrypt from 'bcrypt'
 import { UsersService } from '../users/users.service.js'
 import { LoginDto } from './dto/login.dto.js'
@@ -24,10 +25,26 @@ export class AuthService {
             throw new UnauthorizedException('Credenciais inválidas')
         }
 
-        const payload = { sub: user.id, email: user.email, role: user.role}
+        const csrf = randomBytes(32).toString('hex')                         
+        const payload = { sub: user.id, email: user.email, role: user.role, csrf }   
+
+        return {                                                             
+            token: await this.jwtService.signAsync(payload),
+            csrfToken: csrf,
+            user: { id: user.id, name: user.name, email: user.email, role: user.role }
+        }
+    }
+
+    async me(userId: number, csrf: string) {
+        const user = await this.usersService.findById(userId)
+
+        if (!user) {
+            throw new UnauthorizedException()
+        }
 
         return {
-            access_token: await this.jwtService.signAsync(payload)
+            user: { id: user.id, name: user.name, email: user.email, role: user.role },
+            csrfToken: csrf
         }
     }
 }
