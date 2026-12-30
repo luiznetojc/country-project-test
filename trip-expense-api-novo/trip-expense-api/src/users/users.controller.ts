@@ -7,6 +7,7 @@ import { RolesGuard } from '../auth/guards/role.guards.js'
 import { Roles } from '../auth/decorators/role.decorator.js'
 import { UpdateRoleDto } from './dto/update-role.dto.js'
 import { GetUser } from '../auth/decorators/get-user.decorator.js'
+import { CsrfGuard } from '../auth/guards/csrf.guard.js'
 
 
 
@@ -23,7 +24,7 @@ export class UsersController {
     }
 
     @Get()
-    @UseGuards(JwtAuthGuard, RolesGuard)
+    @UseGuards(JwtAuthGuard, CsrfGuard, RolesGuard)
     @Roles('ADMIN')
     async findAll() {
     const users = await this.usersService.findAll()
