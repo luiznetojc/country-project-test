@@ -2,6 +2,9 @@ import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/commo
 import { PrismaService } from '../prisma/prisma.service.js'
 import { CreateTripDto } from './dto/create-trip.dto.js'
 import { UpdateTripDto } from './dto/update-trip.dto.js'
+import { unlink } from 'fs/promises'
+import { join, basename } from 'path'
+import { UPLOADS_DIR } from './uploads.js'
 
 @Injectable()
 export class TripsService {
@@ -84,6 +87,25 @@ async create(createTripDto: CreateTripDto, requestingUserId: number, requestingR
                 endDate: updateTripDto.endDate ? new Date(updateTripDto.endDate) : undefined
             }
         })
+    }
+
+        async updateImage(id: number, imageUrl: string, userId: number, role: string) {
+        const trip = await this.findOne(id)
+
+        if (trip.userId !== userId && role !== 'ADMIN') {
+            throw new ForbiddenException('Você não tem permissão para alterar esta viagem')
+        }
+
+        const updated = await this.prisma.trip.update({
+            where: { id },
+            data: { imageUrl }
+        })
+
+        if (trip.imageUrl) {
+            await unlink(join(UPLOADS_DIR, basename(trip.imageUrl))).catch(() => {})
+        }
+
+        return updated
     }
 
     async remove(id: number, userId: number, role: string): Promise<void> {

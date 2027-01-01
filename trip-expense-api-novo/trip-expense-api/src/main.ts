@@ -1,11 +1,14 @@
 import { NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { ValidationPipe } from '@nestjs/common'
 import cookieParser from 'cookie-parser'                 
 import { AppModule } from './app.module.js'
+import { UPLOADS_DIR } from './trips/uploads.js' 
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule)
-
+    const app = await NestFactory.create<NestExpressApplication>(AppModule)
+    app.useStaticAssets(UPLOADS_DIR, { prefix: '/uploads/' })
+    
     app.use(cookieParser())                              
 
     app.enableCors({                                     
