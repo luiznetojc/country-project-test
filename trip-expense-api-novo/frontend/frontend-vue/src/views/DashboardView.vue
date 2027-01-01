@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AppHeader from '../components/AppHeader.vue'
-import { apiFetch, formatDate } from '../api'
+import { apiFetch, formatDate, API_BASE_URL } from '../api'
 import { user } from '../auth'
 import { trips, tripsLoaded } from '../stores/trips'
 
@@ -50,6 +50,7 @@ onMounted(() => {
           class="trip-card"
           @click="router.push(`/viagem/${trip.id}`)"
         >
+          <img v-if="trip.imageUrl" :src="`${API_BASE_URL}${trip.imageUrl}`" alt="" class="trip-card-cover" />
           <h3>{{ trip.title }}</h3>
           <div class="destination">{{ trip.destination }}</div>
           <div class="dates">{{ formatDate(trip.startDate) }} — {{ formatDate(trip.endDate) }}</div>
