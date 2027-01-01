@@ -11,7 +11,8 @@ export function setUnauthorizedHandler(fn) {
 
 export async function apiFetch(path, options = {}) {
   const method = (options.method || 'GET').toUpperCase()
-  const headers = { 'Content-Type': 'application/json', ...options.headers }
+  const isFormData = options.body instanceof FormData
+  const headers = { ...(isFormData ? {} : { 'Content-Type': 'application/json' }), ...options.headers }
 
   if (!SAFE_METHODS.includes(method) && csrfToken.value) {
     headers['X-CSRF-Token'] = csrfToken.value

@@ -338,3 +338,36 @@ a {
     color: #94a3b8;
     font-size: 14px;
 }
+
+.trip-cover {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.trip-card-cover {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.cover-upload {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cover-preview {
+  max-width: 240px;
+  border-radius: 8px;
+}
+
+.upload-error {
+  color: #dc2626;
+}
